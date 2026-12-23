@@ -21,7 +21,7 @@
   var authCheckAttempt = 0;
 
   function renderAuthCheck(message) {
-    if (authCheckPanel) authCheckPanel.textContent = '微信授权诊断 · 20261128-8\n' + message;
+    if (authCheckPanel) authCheckPanel.textContent = '微信授权诊断 · 20261222-1\n' + message;
   }
 
   // Fragment enables a local, read-only diagnostic; it never enters a room or OAuth URL.
@@ -455,7 +455,8 @@
         var paymentHandoff = url.searchParams.get('payment_handoff') || '';
         var returnUrl = url.searchParams.get('return') || '';
         if (purchaseStep && purchaseStep !== 'address') return '';
-        if (purchaseQuantity && !/^(?:[1-9]|[1-9][0-9])$/.test(purchaseQuantity)) return '';
+        if (purchaseQuantity && !/^[1-9][0-9]{0,9}$/.test(purchaseQuantity)) return '';
+        if (purchaseQuantity && Number(purchaseQuantity) > 2147483647) return '';
         if (purchaseAddressId && !/^[1-9][0-9]{0,9}$/.test(purchaseAddressId)) return '';
         if (paymentHandoff && paymentHandoff !== '1') return '';
         if (returnUrl && !validShellReturnUrl(returnUrl)) return '';
